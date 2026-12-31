@@ -1,4 +1,4 @@
-const CACHE = 'spesa-laspesasettimanale-v22';
+const CACHE = 'spesa-laspesasettimanale-v24';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {
