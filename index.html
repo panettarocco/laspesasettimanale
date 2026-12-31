@@ -20,8 +20,8 @@
   --mute:#4d5f56;
   --line:rgba(20,36,29,.14);
   --glass-border:rgba(255,255,255,.82);
-  --acc:#163a2c;
-  --acc-soft:rgba(22,58,44,.12);
+  --acc:#1e6e4a;
+  --acc-soft:rgba(30,110,74,.14);
   --warn:#fff1c4;
   --shadow:0 14px 34px rgba(17,37,29,.12);
   color-scheme:light;
@@ -76,7 +76,7 @@ header{
   background:linear-gradient(135deg,rgba(15,58,41,.92),rgba(33,106,74,.88));
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
-  border:1px solid rgba(255,255,255,.35);
+  border:3px solid #9fe3b5;
   border-top:0;
   box-shadow:0 10px 28px rgba(15,58,41,.24);
   color:#fff;
@@ -188,7 +188,7 @@ section.plan-top > *{position:relative;z-index:1}
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:8px;
 }
 .reset-subtle{
   min-height:30px;
@@ -198,6 +198,7 @@ section.plan-top > *{position:relative;z-index:1}
   color:var(--mute);
   background:rgba(255,255,255,.65);
   border:1px solid rgba(20,36,29,.14);
+  white-space:nowrap;
 }
 
 .chips-glass{
@@ -281,6 +282,18 @@ section.plan-top > *{position:relative;z-index:1}
   color:var(--tx);
   font-weight:700;
   font-size:13px;
+}
+.up-sec{
+  min-width:34px;
+  min-height:30px;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid rgba(22,58,44,.22);
+  background:rgba(22,58,44,.10);
+  color:var(--acc);
+  font-weight:700;
+  font-size:13px;
+  flex:none;
 }
 
 h2{
@@ -369,7 +382,7 @@ button.on{
   background:var(--acc);
   border-color:var(--acc);
   color:#fff;
-  box-shadow:0 6px 14px rgba(22,58,44,.22);
+  box-shadow:0 6px 14px rgba(30,110,74,.22);
 }
 button.skip-btn{
   background:rgba(254,226,226,.92);
@@ -437,7 +450,7 @@ input[type=text],input[type=url],input[type=date]{
 .tot th:first-child{position:static}
 .cat{background:rgba(22,58,44,.08)!important;color:var(--acc);font-weight:700}
 
-.dl{text-align:right;font-size:12px;color:var(--mute)}
+.dl{text-align:left;font-size:12px;color:var(--mute);white-space:nowrap}
 .dl b{display:inline;margin-left:5px;font-size:13px;color:#a8201a}
 
 .day{scroll-margin-top:78px}
@@ -458,6 +471,10 @@ th,td{border:1px solid var(--line);padding:6px;min-width:86px;vertical-align:top
 th:first-child{position:sticky;left:0;background:rgba(255,255,255,.94);min-width:78px;text-align:left}
 td.empty{background:var(--warn)}
 td.off{background:rgba(230,233,230,.75);color:var(--mute);text-align:center}
+td.frigo-cell{
+  background:linear-gradient(135deg,rgba(196,232,248,.82),rgba(232,247,255,.88));
+  color:#0c4a6e;
+}
 
 .item{
   display:flex;
@@ -562,19 +579,20 @@ nav button.on{
 
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .head h2{margin:0}
+.head-actions{display:inline-flex;align-items:center;gap:6px}
 .share{display:flex;flex-direction:column;min-height:calc(100dvh - 185px)}
 .share-note{font-style:italic}
 .sig{margin:auto 6px 0 auto;padding-top:12px;text-align:right;font-size:13px;font-weight:600;color:#273a31}
 </style>
 <style>
-header{gap:8px;min-height:0;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-radius:0 0 20px 20px;background:radial-gradient(120% 140% at 100% 0,#e8702a66,transparent 55%),linear-gradient(135deg,#0b2a1e,#1c5a40);box-shadow:0 12px 28px #0b2a1e40}
+header{gap:8px;min-height:0;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-radius:0 0 20px 20px;background:radial-gradient(120% 140% at 100% 0,#e8702a66,transparent 55%),linear-gradient(135deg,#0b2a1e,#1c5a40);border:3px solid #9fe3b5!important;border-top:0!important;box-shadow:0 12px 28px #0b2a1e40}
 header>svg{width:36px;height:36px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 6px 8px #0006)}
 h1.logo{margin:0;display:flex;align-items:flex-end;gap:5px;line-height:1;color:#fff;min-width:0}
 .logo i{font:italic 700 17px ui-serif,Georgia,serif;padding-bottom:9px;color:#ffd8a8}.logo svg{width:90px;height:34px;flex:none}
 .logo small{white-space:nowrap;padding-bottom:10px;font:700 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d8f3e0}
 section,.day{border-radius:28px}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.chips button{min-width:0;min-height:50px;padding:5px 2px;border-radius:16px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;font-size:13px}
-.row button{box-shadow:0 2px 6px #14241d12}.row button.on{background:linear-gradient(135deg,#2f8f62,#14432f);border-color:transparent;color:#fff;box-shadow:0 6px 14px #14432f4d}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.chips button{min-width:0;min-height:38px;padding:4px 2px;border-radius:14px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.12;font-size:12.5px}
+.row button{box-shadow:0 2px 6px #14241d12}.row button.on{background:linear-gradient(135deg,#43b57c,#227a50);border-color:transparent;color:#fff;box-shadow:0 6px 14px #227a5042}
 nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;gap:6px;border-radius:34px;background:linear-gradient(135deg,#ffffff8c,#ffffff40);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);border:1px solid #ffffffd9;box-shadow:0 14px 34px #0b2a1e40,inset 0 1px 0 #fff,inset 0 -1px 0 #0b2a1e1a}
 nav button{border:1px solid transparent;border-radius:28px;background:transparent;color:#0b2a1e;font-weight:600;text-shadow:0 0 6px #fff}
 nav button.on{background:linear-gradient(160deg,#1c5a40d9,#0b2a1ecc);color:#fff;text-shadow:none;border-color:#ffffff80;box-shadow:inset 0 1px 0 #ffffff66,0 6px 14px #0b2a1e40}
@@ -592,16 +610,15 @@ nav button.on{background:linear-gradient(160deg,#1c5a40d9,#0b2a1ecc);color:#fff;
 .chips button.todo{background:#fff!important;background:color-mix(in srgb,var(--c) 13%,#fff)!important;border:1.5px dashed var(--c)!important;border-color:color-mix(in srgb,var(--c) 50%,#fff)!important;color:#33443a!important;box-shadow:none}
 .festa{display:inline-block;font:700 11px/1.5 system-ui,sans-serif;color:#c81e1e;background:#fff;border-radius:8px;padding:0 6px}
 nav{border:3px solid #9fe3b5!important}
-.frbtn{margin-left:auto;min-height:34px;padding:4px 9px}.frbtn+button{margin-left:6px!important}.frbtn svg{width:22px;height:22px;display:block;fill:none;stroke:#14603d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.frbtn{margin-left:auto;min-height:34px;padding:3px 8px}.frbtn+button{margin-left:6px!important}.frbtn svg{width:28px;height:28px;display:block}
 .fg{font:700 10px system-ui;background:#dff1ff;color:#155a86;border-radius:8px;padding:2px 6px;text-transform:none;letter-spacing:0}
-.fr-hero{display:flex;gap:14px;align-items:center;background:radial-gradient(90% 100% at 100% 0,#cfeaff,transparent 70%),radial-gradient(80% 90% at 0 100%,#d5f3dd,transparent 70%),#fff!important}.fr-hero svg{width:56px;height:74px;flex:none}.fr-hero p{margin:0;font-size:14px}
+.fr-hero{display:flex;gap:14px;align-items:center;background:radial-gradient(90% 100% at 100% 0,#cfeaff,transparent 70%),radial-gradient(80% 90% at 0 100%,#d5f3dd,transparent 70%),#fff!important}.fr-hero svg{width:56px;height:74px;flex:none}.fr-hero p{margin:0;font-size:14px}.fr-hero>div{flex:1}
 .fr-t{display:flex;align-items:center;gap:8px}.fr-t .food{width:28px;height:28px}
 .fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fr-cell{border:1px solid var(--line);border-radius:16px;padding:8px;background:#fff;font-size:12px;text-align:center}.fr-cell i{display:block;color:#a34700}.fr-cell div{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.fr-cell button{min-height:36px;min-width:36px;border-radius:50%;padding:0;font-size:20px}.fr-cell b{font-size:18px}
 </style>
 <style>
-.frbtn{padding:3px 8px}.frbtn svg{width:30px;height:30px}
 .row[hidden]{display:none!important}
-button.fr-t{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;box-shadow:none;padding:2px;font:600 20px ui-serif,Georgia,serif}.fr-t span{flex:1;text-align:left}.fr-t i{font-style:normal}.fr-t b{font:700 13px system-ui;background:#0f4c30;color:#fff;border-radius:12px;padding:2px 9px}.fr-t+.fr-grid{margin-top:10px}.fr-cell em{display:block;font-style:normal;color:#a34700}
+button.fr-t{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;box-shadow:none;padding:2px;font:600 20px ui-serif,Georgia,serif}.fr-t span{flex:1;text-align:left}.fr-t i{font-style:normal}.fr-t b{font:700 13px system-ui;background:#1e6e4a;color:#fff;border-radius:12px;padding:2px 9px}.fr-t+.fr-grid{margin-top:10px}.fr-cell em{display:block;font-style:normal;color:#a34700}
 </style>
 </head>
 <body>
@@ -762,16 +779,18 @@ function setFood(i,t,f,val){
 const party=d=>cls(d)=='hol'?' <em class="festa">festa</em>':'';
 const calIco='<svg class="cal-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>';
 const dayCalIco='<svg class="day-cal-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>';
+const fridgeIco='<svg viewBox="0 0 28 32" aria-hidden="true"><rect x="5" y="2" width="18" height="28" rx="4" fill="#e8f6ff" stroke="#1e6e4a" stroke-width="2.2"/><path d="M5 12h18" stroke="#1e6e4a" stroke-width="2"/><path d="M9 6v3M9 16v5" stroke="#1e6e4a" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const upSecBtn=`<button class="up-sec" data-a="top" aria-label="Torna all’inizio">↑</button>`;
 const ico=p=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${p=='c'?'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6':'M5 21V3h14v18M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5'}"/></svg>`;
 const shareBtn=`<button class="share-inline" data-a="tab" data-x="3" aria-label="Condivisione" title="Condivisione"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`;
 
 function plan(){
   const btn=(on,a,i,t,x,l,f='',extraCls='',aria='')=>`<button class="${on===2?'def':on?'on':''} ${extraCls}" data-a="${a}" data-i="${i}" data-t="${t}" data-f="${f}" data-x="${x}"${aria?` aria-label="${aria}"`:''}>${l}</button>`;
-  return `<section class="plan-top"><div class="top-line"><h2>${calIco}<span>Giorno della spesa</span></h2><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"></div><div class="sub-line"><div class="dl">Scadenza cibo<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div><button class="frbtn" data-a="tab" data-x="4" aria-label="Frigorifero" title="Frigorifero">${basket}</button><button class="reset-subtle" data-a="reset">Azzera tutto</button></div><div class="chips-glass"><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div></div></section>`+F.map(history_).join('')+
+  return `<section class="plan-top"><div class="top-line"><h2>${calIco}<span>Giorno della spesa</span></h2><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"></div><div class="sub-line"><div class="dl">Scadenza cibo<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div><button class="frbtn" data-a="tab" data-x="4" aria-label="Frigorifero" title="Frigorifero">${fridgeIco}</button><button class="reset-subtle" data-a="reset">Azzera tutto</button></div><div class="chips-glass"><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div></div></section>`+F.map(history_).join('')+
   days().map((d,i)=>`<div class="day ${cls(d)}" id="g${i}"><h2><span>${dayCalIco}<span>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}${party(d)}</span></span>${i?`<button class="up" data-a="top" aria-label="Torna all’inizio">↑</button>`:''}</h2>`+['p','c'].map(t=>{
     const m=meal(i,t),ko=m.w!='no'&&!(m.w&&m.l&&full(m));
     return `<div class="meal ${ko?'inc':''}"><div class="mh ${cls(d)}"><b>${MN[t]}</b> ${badge(m)} ${ko?'<span class="b no">Incompleto</span>':''}</div>
-    <div class="row">${Object.entries(WHO).map(([x,l])=>btn(m.w==x&&(m.dw?2:1),'w',i,t,x,m.star&&x=='r'?'R*':l,'','',x=='no'?'Non serve':'')).join('')}</div>`+
+    <div class="row">${Object.entries(WHO).map(([x,l])=>btn(m.w==x&&(m.dw?2:1),'w',i,t,x,m.star&&x=='r'?'R*':l,'',x=='no'?'skip-btn':'',x=='no'?'Non serve':'')).join('')}</div>`+
     (m.w!='no'?`<div class="row"${t=='c'?' hidden':''}>Dove: ${btn(m.l=='u'&&(m.dl?2:1),'l',i,t,'u',ico('u')+'Ufficio')}${btn(m.l=='c'&&(m.dl?2:1),'l',i,t,'c',ico('c')+'Casa')}</div>`:'')+
     (m.w!='no'?F.map(f=>`<h3><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="${FI[f]}"/></svg>${FN[f]}${m.fr[f]?' <span class="fg">dal frigo</span>':''}</h3><div class="row${f=='s'?' sec':''}">${QUICK[f].filter(q=>!(m.l=='u'&&NOU(q))&&(!/fresc/.test(q)||(i<2&&m.l!='u')||m[f]==q)).map(q=>btn(m[f]==q,'q',i,t,q,f=='s'?secIco(q):qLabel(q),f,/fresc/i.test(q)?'fresh-btn':'',f=='s'?q:'')).join('')}</div>
     <div class="row"><input type="text" list="h${f}" placeholder="Oppure scrivi" aria-label="${FN[f]}" data-a="food" data-i="${i}" data-t="${t}" data-f="${f}" value="${QUICK[f].includes(m[f])?'':esc(m[f])}"></div>`).join(''):'')+'</div>';
@@ -792,15 +811,15 @@ function missing(){
   return n?`<section class="inc"><b>Attenzione:</b> pasti con cibo scelto ma senza persone o luogo: ${n}. Non sono in lista né nei totali.</section>`:'';
 }
 function grid(){
-  let h=missing()+`<section class="grid-week"><div class="head"><h2>Settimana</h2>${shareBtn}</div><table class="fit"><tr><th>Pasto</th><th>Secondo</th><th>Verdura</th><th>Frutta</th></tr>`;
+  let h=missing()+`<section class="grid-week"><div class="head"><h2>Settimana</h2><span class="head-actions">${shareBtn}${upSecBtn}</span></div><table class="fit"><tr><th>Pasto</th><th>Secondo</th><th>Verdura</th><th>Frutta</th></tr>`;
   days().forEach((d,i)=>{
     h+=`<tr><th colspan="4" class="dh ${cls(d)}">${fmt(d,{weekday:'long',day:'numeric'})}${party(d)}</th></tr>`;
     for(const t of ['p','c']){const m=meal(i,t);
-      h+=`<tr><th class="m${t}">${MN[t]}<br>${m.l=='u'?'Ufficio':m.l=='c'?'Casa':''} ${badge(m)}</th>`+(m.w!='no'?F.map(f=>`<td class="${m[f]?'':'empty'}">${esc(m[f])||'manca'}${m.fr[f]?' <small>(frigo)</small>':''}</td>`).join(''):'<td class="off" colspan="3">Saltato</td>')+'</tr>';}
+      h+=`<tr><th class="m${t}">${MN[t]}<br>${m.l=='u'?'Ufficio':m.l=='c'?'Casa':''} ${badge(m)}</th>`+(m.w!='no'?F.map(f=>`<td class="${m[f]?(m.fr[f]?'frigo-cell':''):'empty'}">${esc(m[f])||'manca'}${m.fr[f]?' <small>(frigo)</small>':''}</td>`).join(''):'<td class="off" colspan="3">Saltato</td>')+'</tr>';}
   });
   h+='</table></section>';
   for(const place of ['c','u']){
-    h+=`<section><h2>Totale pasti per scelta: ${ico(place)} ${place=='c'?'casa':'ufficio'}</h2><table class="fit tot"><tr><th rowspan="2">Alimento</th><th colspan="2" class="mp">Pranzi</th><th colspan="2" class="mc">Cene</th></tr><tr><th>da 2</th><th>da 1</th><th>da 2</th><th>da 1</th></tr>`;
+    h+=`<section><div class="head"><h2>Totale pasti per scelta: ${ico(place)} ${place=='c'?'casa':'ufficio'}</h2>${upSecBtn}</div><table class="fit tot"><tr><th rowspan="2">Alimento</th><th colspan="2" class="mp">Pranzi</th><th colspan="2" class="mc">Cene</th></tr><tr><th>da 2</th><th>da 1</th><th>da 2</th><th>da 1</th></tr>`;
     for(const f of F){
       const g={};
       for(const t of ['p','c'])for(const [k,x] of group(t,f,place))(g[k]||(g[k]={name:x.name}))[t]=x;
@@ -811,14 +830,13 @@ function grid(){
   return h;
 }
 // Cosa prendere al supermercato: per luogo, alimento e formato (da 2 o da 1)
-const basket='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M9 13v4M12 13v4M15 13v4"/></svg>';
 const openF=new Set();
 function frigo(){
   const q=S.frigo||{},left=alloc().left;
-  return `<section class="fr-hero"><svg viewBox="0 0 48 64" aria-hidden="true"><rect x="4" y="2" width="40" height="60" rx="8" fill="#e8f6ff" stroke="#2b6f9e" stroke-width="3"/><path d="M4 24h40M12 10v8M12 32v12" stroke="#2b6f9e" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="46" r="7" fill="#e5484d"/><path d="M28 16c0-7 5-9 11-8 0 7-5 10-11 8z" fill="#43a047"/></svg><div><h2>Frigorifero</h2><p>Indica quanti pasti copri con quello che hai già.</p></div></section>`+
+  return `<section class="fr-hero"><svg viewBox="0 0 48 64" aria-hidden="true"><rect x="4" y="2" width="40" height="60" rx="8" fill="#e8f6ff" stroke="#2b6f9e" stroke-width="3"/><path d="M4 24h40M12 10v8M12 32v12" stroke="#2b6f9e" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="46" r="7" fill="#e5484d"/><path d="M28 16c0-7 5-9 11-8 0 7-5 10-11 8z" fill="#43a047"/></svg><div><div class="head"><h2>Frigorifero</h2>${upSecBtn}</div><p>Indica quanti pasti copri con quello che hai già.</p></div></section>`+
   Object.entries(FC).map(([c,[label,f]])=>{
     const places=c=='pesce'||c=='uova'?[['c','Casa']]:[['c','Casa'],['u','Ufficio']];
-    const keys=places.flatMap(([pl])=>[2,1].map(n=>c+'~'+pl+'~'+n)),tot=keys.reduce((a,k)=>a+(q[k]||0),0),open=tot>0||openF.has(c);
+    const keys=places.flatMap(([pl])=>[2,1].map(n=>c+'~'+pl+'~'+n)),tot=keys.reduce((a,k)=>a+(q[k]||0),0),open=openF.has(c);
     return `<section><button class="fr-t" data-a="op" data-x="${c}" aria-expanded="${open}">${art(c=='carne'||c=='pesce'||c=='uova'?label:'',f)}<span>${label}</span>${tot?`<b>${tot}</b>`:''}<i>${open?'▴':'▾'}</i></button>`+
     (open?`<div class="fr-grid">${places.map(([pl,P])=>[2,1].map(n=>{const k=c+'~'+pl+'~'+n;return `<div class="fr-cell"><span>${P}, ${n==2?'2 persone':'1 persona'}${left[k]?`<em>non assegnati: ${left[k]}</em>`:''}</span><div><button data-a="fr" data-x="${k}" data-n="-1" aria-label="Togli">−</button><b>${q[k]||0}</b><button data-a="fr" data-x="${k}" data-n="1" aria-label="Aggiungi">+</button></div></div>`}).join('')).join('')}</div>`:'')+'</section>';
   }).join('');
@@ -846,10 +864,10 @@ function list(){
       }).join('');
       if(rows)body+=`<h3>${art('',f)}${CAT[f]}</h3>${rows}`;
     }
-    if(body)h+=`<section class="${place=='c'?'gc':'gp'}"><h2>${ico(place)} ${place=='c'?'Per casa':'Per ufficio'}</h2>${body}</section>`;
+    if(body)h+=`<section class="${place=='c'?'gc':'gp'}"><div class="head"><h2>${ico(place)} ${place=='c'?'Per casa':'Per ufficio'}</h2>${upSecBtn}</div>${body}</section>`;
   }
   if(!h.includes('<section'))h+='<section>Niente da comprare: inserisci i pasti in Pianifica.</section>';
-  return h+`<section class="extra-box"><h2><svg class="nb" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7z"/><path d="M7 4v16"/><path d="M4 8h3M4 12h3M4 16h3"/><path d="M11 9h5M11 13h4"/></svg>Ulteriori richieste</h2>${Object.entries(S.extra||{}).map(([id,x])=>`<div class="item ${x.done?'done':''}"><input type="checkbox" data-a="xcheck" data-x="${esc(id)}" ${x.done?'checked':''}><span style="flex:1">${esc(x.t)}</span><button data-a="xdel" data-x="${esc(id)}">Elimina</button></div>`).join('')}
+  return h+`<section class="extra-box"><div class="head"><h2><svg class="nb" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7z"/><path d="M7 4v16"/><path d="M4 8h3M4 12h3M4 16h3"/><path d="M11 9h5M11 13h4"/></svg>Ulteriori richieste</h2>${upSecBtn}</div>${Object.entries(S.extra||{}).map(([id,x])=>`<div class="item ${x.done?'done':''}"><input type="checkbox" data-a="xcheck" data-x="${esc(id)}" ${x.done?'checked':''}><span style="flex:1">${esc(x.t)}</span><button data-a="xdel" data-x="${esc(id)}">Elimina</button></div>`).join('')}
   <div class="row"><input type="text" id="extra" placeholder="Es. caffè"><button data-a="add">Aggiungi</button></div></section>
   <button data-a="reset">Azzera la settimana</button>`;
 }
@@ -857,7 +875,7 @@ function sync(){
   return `<div class="share"><section><h2>Condivisione</h2><p>Stato: <b id="status">${esc(msg)}</b></p><p>Indirizzo del database</p><input type="url" id="db" value="${esc(db)}" placeholder="https://nome-default-rtdb.europe-west1.firebasedatabase.app">
   <p>Codice famiglia (almeno 16 caratteri, uguale sui due telefoni)</p><input type="text" id="code" value="${esc(code)}" autocapitalize="none">
   <div class="row"><button data-a="gen">Genera codice</button><button class="on" data-a="link">Collega</button></div>
-  <p class="share-note">Se sul database ci sono già dati con questo codice, sostituiscono quelli del telefono.</p></section><p class="sig">Ideata da Rocco Panetta<br>ver. 1.2</p></div>`;
+  <p class="share-note">Se sul database ci sono già dati con questo codice, sostituiscono quelli del telefono.</p></section><p class="sig">Ideata da Rocco Panetta<br>Ver. 2.0</p></div>`;
 }
 const wipe=()=>['meals','checked','extra'].forEach(k=>set(k,null));
 let undo=null,timer;
