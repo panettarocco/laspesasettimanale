@@ -62,6 +62,17 @@ nav{grid-template-columns:repeat(4,1fr)}
 .fi{width:20px;height:20px;margin-right:6px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .food{width:30px;height:30px;flex:none}h3 .food{width:24px;height:24px;margin-right:6px;vertical-align:-6px}
 header{gap:8px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-radius:0 0 14px 14px}header>svg{width:32px;height:32px}h1{font-size:16px}#gb{min-height:40px;padding:3px 6px;gap:0;font-size:11px}#gb svg{width:20px;height:20px}.day{scroll-margin-top:64px}
+:root{--bg:#eef3ee;--line:#dfe6df}
+body{background:linear-gradient(170deg,#d5e8dc 0%,#eef3ee 40%,#f8efe6 100%) fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+header{background:#ffffffd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#0f3d28;box-shadow:0 4px 18px #0f3d2818;border-radius:0 0 22px 22px}header>svg{width:36px;height:36px;border:1px solid var(--line);border-radius:11px}
+h1,h2{font-family:ui-serif,'Noto Serif',Georgia,serif;letter-spacing:-.01em}h1{font-size:19px}h2{font-size:20px}
+#gb{background:#0f4c30;color:#fff;border:0}#gb[hidden]{display:none}
+section,.day{border-radius:24px;border-color:#fff;box-shadow:0 8px 24px #17362612}.day{border:2px solid var(--c)}section:not(.gc):not(.gp):not(.inc){background:#ffffffd6}.meal{border-radius:18px}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:30px;background:#ffffffe6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 10px 30px #0f3d2830}
+nav button{min-height:56px;border-radius:24px;background:transparent;font-size:13px}nav button.on{background:#0f4c30;color:#fff}
+#undo{bottom:calc(96px + env(safe-area-inset-bottom))}
+.chips button.todo{background:#fff;color:var(--ink);border:3px dashed var(--c)}.leg{margin:8px 0 0;font-size:12px;color:var(--mute)}
+.share{display:flex;flex-direction:column;min-height:calc(100vh - 190px)}.sig{margin:auto 4px 0 auto;padding-top:12px;text-align:right;font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -181,7 +192,7 @@ function setFood(i,t,f,val){
 const party=d=>cls(d)=='hol'?' (Festa)':'';
 function plan(){
   const btn=(on,a,i,t,x,l,f='')=>`<button class="${on===2?'def':on?'on':''}" data-a="${a}" data-i="${i}" data-t="${t}" data-f="${f}" data-x="${x}">${l}</button>`;
-  return `<section><div class="head"><h2>Giorno della spesa</h2><button data-a="reset">Azzera tutto</button></div><div class="when"><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"><div class="dl">Scadenza minima prodotti<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div></div><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div></section>`+F.map(history_).join('')+
+  return `<section><div class="head"><h2>Giorno della spesa</h2><button data-a="reset">Azzera tutto</button></div><div class="when"><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"><div class="dl">Scadenza minima prodotti<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div></div><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div><p class="leg">Tratteggiato: da completare</p></section>`+F.map(history_).join('')+
   days().map((d,i)=>`<div class="day ${cls(d)}" id="g${i}"><h2><span>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}${party(d)}</span><button class="up" data-a="top" aria-label="Torna all’inizio">↑</button></h2>`+['p','c'].map(t=>{
     const m=meal(i,t),ko=m.w!='no'&&!(m.w&&m.l&&full(m));
     return `<div class="meal ${ko?'inc':''}"><div class="mh ${cls(d)}"><b>${MN[t]}</b> ${badge(m.w)} ${ko?'<span class="b no">Incompleto</span>':''}</div>
@@ -257,10 +268,10 @@ function list(){
   <button data-a="reset">Azzera la settimana</button>`;
 }
 function sync(){
-  return `<section><h2>Condivisione</h2><p>Stato: <b id="status">${esc(msg)}</b></p><p>Indirizzo del database</p><input type="url" id="db" value="${esc(db)}" placeholder="https://nome-default-rtdb.europe-west1.firebasedatabase.app">
+  return `<div class="share"><section><h2>Condivisione</h2><p>Stato: <b id="status">${esc(msg)}</b></p><p>Indirizzo del database</p><input type="url" id="db" value="${esc(db)}" placeholder="https://nome-default-rtdb.europe-west1.firebasedatabase.app">
   <p>Codice famiglia (almeno 16 caratteri, uguale sui due telefoni)</p><input type="text" id="code" value="${esc(code)}" autocapitalize="none">
   <div class="row"><button data-a="gen">Genera codice</button><button class="on" data-a="link">Collega</button></div>
-  <p>Se sul database ci sono già dati con questo codice, sostituiscono quelli del telefono.</p></section>`;
+  <p>Se sul database ci sono già dati con questo codice, sostituiscono quelli del telefono.</p></section><p class="sig">Ideata da Rocco Panetta<br>ver. 1.0</p></div>`;
 }
 const wipe=()=>['meals','checked','extra'].forEach(k=>set(k,null));
 let undo=null,timer;
@@ -272,10 +283,10 @@ function undoable(fn){
 function restore(){const b=undo;if(b)for(const k in b)set(k,b[k])}
 function ask(text,fn){yes=fn;$('asktext').textContent=text;$('ask').hidden=false}
 function render(){
-  const to=tab==2?3:2;$('gb').dataset.x=to;
-  $('gb').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[to]}"/></svg>${to==3?'Condivisione':'Griglia'}`;
+  $('gb').hidden=tab!=2;$('gb').dataset.x=3;
+  $('gb').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[3]}"/></svg>Condivisione`;
   $('app').innerHTML=[plan,list,grid,sync][tab]();
-  $('nav').innerHTML=['Pianifica','Lista spesa'].map((l,i)=>`<button class="${tab==i?'on':''}" data-a="tab" data-x="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg>${l}</button>`).join('');
+  $('nav').innerHTML=['Pianifica','Lista spesa','Griglia'].map((l,i)=>`<button class="${tab==i?'on':''}" data-a="tab" data-x="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg>${l}</button>`).join('');
 }
 const later=()=>setTimeout(()=>{const activeType=document.activeElement&&document.activeElement.type;if(!['text','url'].includes(activeType))render()},200);
 
