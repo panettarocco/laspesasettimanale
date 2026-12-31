@@ -14,12 +14,12 @@
 <style>
 :root{
   --bg:#dce6e3;
-  --card:rgba(255,255,255,.82);
+  --card:rgba(255,255,255,.84);
   --card-solid:#ffffff;
   --ink:#14241d;
   --mute:#4d5f56;
   --line:rgba(20,36,29,.14);
-  --glass-border:rgba(255,255,255,.78);
+  --glass-border:rgba(255,255,255,.82);
   --acc:#163a2c;
   --acc-soft:rgba(22,58,44,.12);
   --warn:#fff1c4;
@@ -99,26 +99,23 @@ h1{
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-  text-shadow:none;
 }
-#gb{
-  margin-left:auto;
-  flex:none;
-  display:flex;
+#gb{display:none!important}
+.share-inline{
+  display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:42px;
-  height:42px;
-  min-height:42px;
+  width:38px;
+  height:38px;
+  min-height:38px;
   padding:0;
+  flex:none;
   border-radius:999px;
-  border:1px solid rgba(255,255,255,.45);
-  background:rgba(255,255,255,.16);
-  color:#fff;
-  box-shadow:0 6px 16px rgba(0,0,0,.18);
+  border:1px solid rgba(22,58,44,.22);
+  background:rgba(22,58,44,.10);
+  color:var(--acc);
 }
-#gb[hidden]{display:none}
-#gb svg,.go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+.share-inline svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
 
 main{padding:14px 12px 12px;max-width:740px;margin:auto}
 
@@ -135,7 +132,7 @@ section,.day{
 section.plan-top{
   position:relative;
   overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.92) 0%,rgba(232,245,237,.86) 55%,rgba(255,244,230,.86) 100%);
+  background:linear-gradient(145deg,rgba(255,255,255,.93) 0%,rgba(232,245,237,.88) 55%,rgba(255,244,230,.88) 100%);
 }
 section.plan-top > *{position:relative;z-index:1}
 
@@ -146,23 +143,14 @@ section.plan-top > *{position:relative;z-index:1}
   padding:11px;
   border-radius:20px;
   background:
-    radial-gradient(circle at 12% 20%, rgba(20,108,156,.22), transparent 46%),
-    radial-gradient(circle at 88% 82%, rgba(201,106,0,.20), transparent 50%),
-    radial-gradient(circle at 56% 14%, rgba(111,66,168,.16), transparent 44%),
-    rgba(255,255,255,.54);
-  -webkit-backdrop-filter:blur(14px) saturate(145%);
-  backdrop-filter:blur(14px) saturate(145%);
-  border:1px solid rgba(255,255,255,.82);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px rgba(17,37,29,.08);
-}
-.chips-glass::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-    linear-gradient(125deg,rgba(255,255,255,.45) 0%,transparent 42%),
-    repeating-linear-gradient(-45deg,rgba(22,58,44,.04) 0 2px,transparent 2px 14px);
+    radial-gradient(circle at 12% 20%, rgba(14,107,156,.26), transparent 48%),
+    radial-gradient(circle at 86% 78%, rgba(184,84,0,.24), transparent 52%),
+    radial-gradient(circle at 52% 14%, rgba(111,66,168,.20), transparent 46%),
+    rgba(255,255,255,.68);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+  backdrop-filter:blur(16px) saturate(145%);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(17,37,29,.09);
 }
 .chips{
   position:relative;
@@ -182,13 +170,18 @@ section.plan-top > *{position:relative;z-index:1}
   box-shadow:0 4px 12px color-mix(in srgb,var(--c) 24%,transparent);
 }
 .chips button.todo{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,#fff),color-mix(in srgb,var(--c) 14%,#fff));
-  color:var(--ink);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 46%,#fff),color-mix(in srgb,var(--c) 30%,#fff));
+  color:#111d17;
   border:2px dashed var(--c);
   box-shadow:none;
 }
 
-.day{border-width:2px;border-color:var(--c)}
+.day{
+  border-width:2px;
+  border-color:var(--c);
+  background:
+    linear-gradient(165deg,rgba(255,255,255,.93) 0%,color-mix(in srgb,var(--c) 11%,#ffffff) 100%);
+}
 .d1{--c:#0e6b9c;--tx:#fff}
 .d2{--c:#9a5b00;--tx:#fff}
 .d3{--c:#9b2242;--tx:#fff}
@@ -204,16 +197,17 @@ section.plan-top > *{position:relative;z-index:1}
   justify-content:space-between;
   align-items:center;
   gap:10px;
+  font-size:17.5px;
   background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 76%,#000));
   color:var(--tx);
-  padding:10px 14px;
+  padding:9px 13px;
   border-radius:16px;
   box-shadow:0 6px 16px color-mix(in srgb,var(--c) 32%,transparent);
 }
 .up{
-  min-width:40px;
-  min-height:36px;
-  padding:4px 10px;
+  min-width:38px;
+  min-height:34px;
+  padding:4px 9px;
   border-radius:999px;
   border:1px solid rgba(255,255,255,.45);
   background:rgba(255,255,255,.18);
@@ -238,13 +232,18 @@ h3{
 }
 
 .meal{
-  background:rgba(255,255,255,.76);
-  border:1px solid rgba(255,255,255,.82);
+  position:relative;
+  overflow:hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110' viewBox='0 0 180 110'%3E%3Cg fill='none' stroke='%232e7d32' stroke-width='1.35' opacity='.15'%3E%3Ccircle cx='28' cy='34' r='12'/%3E%3Cpath d='M28 22c2-6 8-8 11-6'/%3E%3Cpath d='M84 72c10-11 24-9 26 2-10 11-24 11-26-2z'/%3E%3Ccircle cx='146' cy='42' r='13' stroke='%23d96b27'/%3E%3Cpath d='M146 29c1-7 6-9 10-8' stroke='%232e7d32'/%3E%3C/g%3E%3C/svg%3E") right bottom / 180px auto repeat,
+    rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.9);
   border-radius:20px;
   padding:12px;
   margin-top:10px;
   box-shadow:0 4px 14px rgba(17,37,29,.05);
 }
+.meal > *{position:relative;z-index:1}
 .mh{
   display:flex;
   align-items:center;
@@ -254,7 +253,7 @@ h3{
   border-radius:19px 19px 0 0;
   background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 72%,#111));
   color:#fff;
-  font-size:16px;
+  font-size:15.5px;
   font-weight:600;
   letter-spacing:.01em;
 }
@@ -266,7 +265,7 @@ button,input,.btn{
   font:inherit;
   border:1px solid var(--line);
   border-radius:14px;
-  background:rgba(255,255,255,.86);
+  background:rgba(255,255,255,.88);
   color:var(--ink);
   padding:9px 13px;
   min-height:42px;
@@ -278,7 +277,7 @@ button,input,.btn{
   padding:8px 14px;
   box-shadow:none;
 }
-.filter-row{margin-top:12px;margin-bottom:4px}
+.filter-row{margin-top:12px;margin-bottom:18px}
 button:active{transform:scale(.96)}
 button.on{
   background:var(--acc);
@@ -291,11 +290,23 @@ button.def{
   border:2px dashed var(--acc);
   color:var(--acc);
   font-weight:700;
-  background:rgba(255,255,255,.68);
+  background:rgba(255,255,255,.72);
+}
+button.fresh-btn{
+  background:linear-gradient(135deg,rgba(196,232,248,.82),rgba(232,247,255,.88));
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  border-color:rgba(25,118,168,.42);
+  color:#0c4a6e;
+}
+button.fresh-btn.on{
+  background:linear-gradient(135deg,#0e7490,#0369a1);
+  border-color:#0369a1;
+  color:#fff;
 }
 input[type=text],input[type=url],input[type=date]{
   width:100%;
-  background:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.94);
   border:1px solid rgba(20,36,29,.16);
 }
 
@@ -313,9 +324,9 @@ input[type=text],input[type=url],input[type=date]{
 .b.v{background:#7b2d8e}
 .b.no{background:var(--warn);color:#5c4000}
 
-.gp{border:2px solid rgba(201,106,0,.55);background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,244,230,.84))}
+.gp{border:2px solid rgba(201,106,0,.55);background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,244,230,.86))}
 .gp h2{color:#9a5000}
-.gc{border:2px solid rgba(40,67,143,.55);background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(235,242,255,.84))}
+.gc{border:2px solid rgba(40,67,143,.55);background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(235,242,255,.86))}
 .gc h2{color:#28438f}
 
 .fit{width:100%;table-layout:fixed;font-size:12px}
@@ -368,6 +379,7 @@ td.off{background:rgba(230,233,230,.75);color:var(--mute);text-align:center}
 .fi{width:17px;height:17px;margin-right:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .pi{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nb{width:20px;height:20px;margin-right:7px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bi{width:16px;height:16px;margin-right:4px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .food{width:32px;height:32px;flex:none;filter:drop-shadow(0 3px 6px rgba(17,37,29,.12))}
 h3 .food{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 
@@ -382,7 +394,7 @@ nav{
   gap:5px;
   padding:6px;
   border-radius:999px;
-  background:rgba(255,255,255,.76);
+  background:rgba(255,255,255,.78);
   -webkit-backdrop-filter:blur(20px) saturate(150%);
   backdrop-filter:blur(20px) saturate(150%);
   border:1px solid var(--glass-border);
@@ -461,7 +473,7 @@ nav button.on{
 </style>
 </head>
 <body>
-<header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><path d="M18 20c0-12 12-12 12 0" fill="none" stroke="#14603d" stroke-width="3"/><circle cx="19" cy="20" r="5" fill="#e8590c"/><path d="M26 21c0-8 5-10 10-9 0 7-4 10-10 9z" fill="#37b24d"/><path d="M9 21h30l-4 17H13z" fill="#14603d"/><path d="M19 26v7M24 26v7M29 26v7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div><h1>La spesa per la settimana</h1></div><button id="gb" data-a="tab" data-x="3" aria-label="Condivisione" title="Condivisione"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></header>
+<header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><path d="M18 20c0-12 12-12 12 0" fill="none" stroke="#14603d" stroke-width="3"/><circle cx="19" cy="20" r="5" fill="#e8590c"/><path d="M26 21c0-8 5-10 10-9 0 7-4 10-10 9z" fill="#37b24d"/><path d="M9 21h30l-4 17H13z" fill="#14603d"/><path d="M19 26v7M24 26v7M29 26v7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div><h1>La spesa per la settimana</h1></div><button id="gb" data-a="tab" data-x="3" aria-label="Condivisione" title="Condivisione"></button></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="undo" hidden><span>Dati cancellati</span><button data-a="undo">Annulla</button></div>
@@ -471,7 +483,7 @@ nav button.on{
 const DB_DEFAULT='';
 const F=['s','v','f'],FN={s:'Secondo',v:'Verdura',f:'Frutta'},CAT={s:'Secondi',v:'Verdura',f:'Frutta'};
 const QUICK={s:['Carne','Pesce','Uova','Carne fresca','Pesce fresco','Non serve'],v:['Verdura','Insalata','Non serve'],f:['Frutta','Non serve']};
-const WHO={rv:'Rocco e Valentina',r:'Rocco',v:'Valentina',no:'Saltato'},TAG={rv:'R+V',r:'R',v:'V'},NS='Non serve';
+const WHO={rv:'R+V',r:'R',v:'V',no:'Saltato'},TAG={rv:'R+V',r:'R',v:'V'},NS='Non serve';
 const MN={p:'Pranzo',c:'Cena'};
 const ICONS=['M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4','M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1','M4 4h16v16H4zM4 10h16M4 15h16M10 4v16','M20 8a8 8 0 0 0-14-2L4 9M4 4v5h5M4 16a8 8 0 0 0 14 2l2-3M20 20v-5h-5'];
 const FI={s:'M4 17a8 8 0 0 1 16 0zM3 20h18M12 9V7M10.5 6h3',v:'M5 19C4 10 10 4 20 4c0 10-6 16-15 15M4 20L14 10',f:'M12 8C9 5 4 7 4 12s4 9 6 9c1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9s-5-7-8-4M12 8c0-3 1-5 4-5'};
@@ -484,6 +496,19 @@ insalata:'<g fill="#66bb6a"><circle cx="9" cy="15" r="6"/><circle cx="18" cy="11
 frutta:'<path d="M16 10c-4-4-12-2-12 7 0 6 5 12 8 12 2 0 2-1 4-1s2 1 4 1c3 0 8-6 8-12 0-9-8-11-12-7z" fill="#e53935"/><path d="M16 10c0-5 3-8 8-8 0 5-3 8-8 8z" fill="#43a047"/>',
 piatto:'<path d="M4 23a12 12 0 0 1 24 0z" fill="#8fa3b5"/><rect x="2" y="23" width="28" height="4" rx="2" fill="#4f6478"/><circle cx="16" cy="9" r="3" fill="#4f6478"/><path d="M8 20c1-3 3-5 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'};
 const art=(name,f)=>svg(ART[/pesce|salmone|merluzzo|orata|tonno/i.test(name)?'pesce':/uov|frittata/i.test(name)?'uova':/carne|pollo|tacchino|manzo|maiale/i.test(name)?'carne':/insalata/i.test(name)?'insalata':{s:'piatto',v:'verdura',f:'frutta'}[f]]);
+const qArt=q=>{
+  if(/pesce/i.test(q))return svg(ART.pesce);
+  if(/carne/i.test(q))return svg(ART.carne);
+  if(/uov/i.test(q))return svg(ART.uova);
+  if(/insalata/i.test(q))return svg(ART.insalata);
+  if(/verdura/i.test(q))return svg(ART.verdura);
+  if(/frutta/i.test(q))return svg(ART.frutta);
+  return '';
+};
+const qLabel=q=>{
+  const ic=qArt(q);
+  return ic?`<span style="display:inline-flex;align-items:center;gap:6px">${ic.replace('class="food"','style="width:18px;height:18px;flex:none"')}<span>${esc(q)}</span></span>`:esc(q);
+};
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sp_'+k))??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem('sp_'+k,JSON.stringify(v))}catch(e){msg='Memoria del telefono non disponibile'}};
@@ -575,15 +600,19 @@ function setFood(i,t,f,val){
   if(val.trim()&&key(val))set('hist/'+f+'/'+key(val),val.trim());
 }
 const party=d=>cls(d)=='hol'?' (Festa)':'';
+const xIco='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+const ico=p=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${p=='c'?'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6':'M5 21V3h14v18M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5'}"/></svg>`;
+const shareBtn=`<button class="share-inline" data-a="tab" data-x="3" aria-label="Condivisione" title="Condivisione"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`;
+
 function plan(){
-  const btn=(on,a,i,t,x,l,f='')=>`<button class="${on===2?'def':on?'on':''}" data-a="${a}" data-i="${i}" data-t="${t}" data-f="${f}" data-x="${x}">${l}</button>`;
+  const btn=(on,a,i,t,x,l,f='',extraCls='')=>`<button class="${on===2?'def':on?'on':''} ${extraCls}" data-a="${a}" data-i="${i}" data-t="${t}" data-f="${f}" data-x="${x}">${l}</button>`;
   return `<section class="plan-top"><div class="head"><h2>Giorno della spesa</h2><button data-a="reset">Azzera tutto</button></div><div class="when"><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"><div class="dl">Scadenza minima prodotti<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div></div><div class="chips-glass"><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div></div></section>`+F.map(history_).join('')+
   days().map((d,i)=>`<div class="day ${cls(d)}" id="g${i}"><h2><span>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}${party(d)}</span><button class="up" data-a="top" aria-label="Torna all’inizio">↑</button></h2>`+['p','c'].map(t=>{
     const m=meal(i,t),ko=m.w!='no'&&!(m.w&&m.l&&full(m));
     return `<div class="meal ${ko?'inc':''}"><div class="mh ${cls(d)}"><b>${MN[t]}</b> ${badge(m.w)} ${ko?'<span class="b no">Incompleto</span>':''}</div>
-    <div class="row">${Object.entries(WHO).map(([x,l])=>btn(m.w==x&&(m.dw?2:1),'w',i,t,x,l)).join('')}</div>`+
-    (m.w!='no'?`<div class="row">Dove: ${btn(m.l=='u'&&(m.dl?2:1),'l',i,t,'u','Ufficio')}${btn(m.l=='c'&&(m.dl?2:1),'l',i,t,'c','Casa')}</div>`:'')+
-    (m.w!='no'?F.map(f=>`<h3><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="${FI[f]}"/></svg>${FN[f]}</h3><div class="row">${QUICK[f].filter(q=>!/fresc/.test(q)||(i<2&&m.l!='u')||m[f]==q).map(q=>btn(m[f]==q,'q',i,t,q,q,f)).join('')}</div>
+    <div class="row">${Object.entries(WHO).map(([x,l])=>btn(m.w==x&&(m.dw?2:1),'w',i,t,x,x=='no'?xIco+l:l)).join('')}</div>`+
+    (m.w!='no'?`<div class="row">Dove: ${btn(m.l=='u'&&(m.dl?2:1),'l',i,t,'u',ico('u')+'Ufficio')}${btn(m.l=='c'&&(m.dl?2:1),'l',i,t,'c',ico('c')+'Casa')}</div>`:'')+
+    (m.w!='no'?F.map(f=>`<h3><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="${FI[f]}"/></svg>${FN[f]}</h3><div class="row">${QUICK[f].filter(q=>!/fresc/.test(q)||(i<2&&m.l!='u')||m[f]==q).map(q=>btn(m[f]==q,'q',i,t,q,qLabel(q),f,/fresc/i.test(q)?'fresh-btn':'')).join('')}</div>
     <div class="row"><input type="text" list="h${f}" placeholder="Oppure scrivi" aria-label="${FN[f]}" data-a="food" data-i="${i}" data-t="${t}" data-f="${f}" value="${QUICK[f].includes(m[f])?'':esc(m[f])}"></div>`).join(''):'')+'</div>';
   }).join('')+'</div>').join('');
 }
@@ -597,13 +626,12 @@ function group(t,f,place){
     if(f=='s'&&i>1&&/carne|pesce|pollo|tacchino|manzo|maiale|salmone|merluzzo|orata/i.test(m[f]))x.late=true});
   return Object.entries(g);
 }
-const ico=p=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${p=='c'?'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6':'M5 21V3h14v18M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5'}"/></svg>`;
 function missing(){
   let n=0;days().forEach((d,i)=>{for(const t of ['p','c']){const m=meal(i,t);if(m.w!='no'&&(!m.w||!m.l)&&F.some(f=>m[f]))n++}});
   return n?`<section class="inc"><b>Attenzione:</b> pasti con cibo scelto ma senza persone o luogo: ${n}. Non sono in lista né nei totali.</section>`:'';
 }
 function grid(){
-  let h=missing()+'<section><h2>Settimana</h2><table class="fit"><tr><th>Pasto</th><th>Secondo</th><th>Verdura</th><th>Frutta</th></tr>';
+  let h=missing()+`<section><div class="head"><h2>Settimana</h2>${shareBtn}</div><table class="fit"><tr><th>Pasto</th><th>Secondo</th><th>Verdura</th><th>Frutta</th></tr>`;
   days().forEach((d,i)=>{
     h+=`<tr><th colspan="4" class="dh ${cls(d)}">${fmt(d,{weekday:'long',day:'numeric'})}${party(d)}</th></tr>`;
     for(const t of ['p','c']){const m=meal(i,t);
@@ -668,7 +696,7 @@ function undoable(fn){
 function restore(){const b=undo;if(b)for(const k in b)set(k,b[k])}
 function ask(text,fn){yes=fn;$('asktext').textContent=text;$('ask').hidden=false}
 function render(){
-  $('gb').hidden=tab!=2;$('gb').dataset.x=3;
+  $('gb').hidden=true;
   $('app').innerHTML=[plan,list,grid,sync][tab]();
   $('nav').innerHTML=['Pianifica','Lista spesa','Griglia'].map((l,i)=>`<button class="${tab==i?'on':''}" data-a="tab" data-x="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg>${l}</button>`).join('');
 }
