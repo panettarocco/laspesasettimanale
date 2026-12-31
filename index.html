@@ -144,9 +144,22 @@ section.plan-top > *{position:relative;z-index:1}
   margin-bottom:9px;
 }
 .top-line h2{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
   margin:0;
   font-size:17px;
   white-space:nowrap;
+}
+.cal-ico{
+  width:19px;
+  height:19px;
+  flex:none;
+  fill:none;
+  stroke:var(--acc);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 .top-line input[type=date]{
   width:auto;
@@ -539,8 +552,8 @@ nav button.on{
 // Puoi scrivere qui l'indirizzo del tuo database, oppure inserirlo nella scheda Condivisione
 const DB_DEFAULT='';
 const F=['s','v','f'],FN={s:'Secondo',v:'Verdura',f:'Frutta'},CAT={s:'Secondi',v:'Verdura',f:'Frutta'};
-const QUICK={s:['Carne','Pesce','Uova','Carne fresca','Pesce fresco','Non serve'],v:['Verdura','Insalata','Non serve'],f:['Frutta','Non serve']};
-const WHO={rv:'R+V',r:'R',v:'V',no:'Saltato'},TAG={rv:'R+V',r:'R',v:'V'},NS='Non serve';
+const QUICK={s:['Carne','Pesce','Uova','Carne fresca','Pesce fresco','No'],v:['Verdura','Insalata','No'],f:['Frutta','No']};
+const WHO={rv:'R+V',r:'R',v:'V',no:'Saltato'},TAG={rv:'R+V',r:'R',v:'V'},NS='No';
 const MN={p:'Pranzo',c:'Cena'};
 const ICONS=['M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4','M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1','M4 4h16v16H4zM4 10h16M4 15h16M10 4v16','M20 8a8 8 0 0 0-14-2L4 9M4 4v5h5M4 16a8 8 0 0 0 14 2l2-3M20 20v-5h-5'];
 const FI={s:'M4 17a8 8 0 0 1 16 0zM3 20h18M12 9V7M10.5 6h3',v:'M5 19C4 10 10 4 20 4c0 10-6 16-15 15M4 20L14 10',f:'M12 8C9 5 4 7 4 12s4 9 6 9c1 0 1-.6 2-.6s1 .6 2 .6c2 0 6-4 6-9s-5-7-8-4M12 8c0-3 1-5 4-5'};
@@ -658,12 +671,13 @@ function setFood(i,t,f,val){
 }
 const party=d=>cls(d)=='hol'?' festa':'';
 const xIco='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+const calIco='<svg class="cal-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>';
 const ico=p=>`<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="${p=='c'?'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6':'M5 21V3h14v18M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5'}"/></svg>`;
 const shareBtn=`<button class="share-inline" data-a="tab" data-x="3" aria-label="Condivisione" title="Condivisione"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`;
 
 function plan(){
   const btn=(on,a,i,t,x,l,f='',extraCls='',aria='')=>`<button class="${on===2?'def':on?'on':''} ${extraCls}" data-a="${a}" data-i="${i}" data-t="${t}" data-f="${f}" data-x="${x}"${aria?` aria-label="${aria}"`:''}>${l}</button>`;
-  return `<section class="plan-top"><div class="top-line"><h2>Giorno della spesa</h2><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"></div><div class="sub-line"><div class="dl">Scadenza minima<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div><button class="reset-subtle" data-a="reset">Azzera tutto</button></div><div class="chips-glass"><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div></div></section>`+F.map(history_).join('')+
+  return `<section class="plan-top"><div class="top-line"><h2>${calIco}<span>Giorno della spesa</span></h2><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"></div><div class="sub-line"><div class="dl">Scadenza minima<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div><button class="reset-subtle" data-a="reset">Azzera tutto</button></div><div class="chips-glass"><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div></div></section>`+F.map(history_).join('')+
   days().map((d,i)=>`<div class="day ${cls(d)}" id="g${i}"><h2><span>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}${party(d)}</span><button class="up" data-a="top" aria-label="Torna all’inizio">↑</button></h2>`+['p','c'].map(t=>{
     const m=meal(i,t),ko=m.w!='no'&&!(m.w&&m.l&&full(m));
     return `<div class="meal ${ko?'inc':''}"><div class="mh ${cls(d)}"><b>${MN[t]}</b> ${badge(m.w)} ${ko?'<span class="b no">Incompleto</span>':''}</div>
@@ -673,7 +687,7 @@ function plan(){
     <div class="row"><input type="text" list="h${f}" placeholder="Oppure scrivi" aria-label="${FN[f]}" data-a="food" data-i="${i}" data-t="${t}" data-f="${f}" value="${QUICK[f].includes(m[f])?'':esc(m[f])}"></div>`).join(''):'')+'</div>';
   }).join('')+'</div>').join('');
 }
-// Raggruppa gli alimenti di un tipo di pasto; "Non serve" non si compra
+// Raggruppa gli alimenti di un tipo di pasto; "No" non si compra
 function group(t,f,place){
   const g={};
   days().forEach((d,i)=>{const m=meal(i,t);if(!m.n||m.l!=place||!m[f]||key(m[f])==key(NS))return;
