@@ -14,16 +14,16 @@
 <style>
 :root{
   --bg:#dce6e3;
-  --card:rgba(255,255,255,.78);
+  --card:rgba(255,255,255,.80);
   --card-solid:#ffffff;
   --ink:#14241d;
-  --mute:#55665e;
-  --line:rgba(20,36,29,.12);
-  --glass-border:rgba(255,255,255,.72);
+  --mute:#4d5f56;
+  --line:rgba(20,36,29,.14);
+  --glass-border:rgba(255,255,255,.76);
   --acc:#163a2c;
   --acc-soft:rgba(22,58,44,.12);
   --warn:#fff1c4;
-  --shadow:0 14px 34px rgba(17,37,29,.10);
+  --shadow:0 14px 34px rgba(17,37,29,.12);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -35,11 +35,32 @@ body{
   font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   background:
     radial-gradient(120% 70% at 12% 0%, rgba(124,166,184,.58) 0%, transparent 60%),
-    radial-gradient(95% 65% at 92% 18%, rgba(232,163,124,.45) 0%, transparent 58%),
-    radial-gradient(110% 80% at 50% 100%, rgba(76,128,104,.42) 0%, transparent 62%),
+    radial-gradient(95% 65% at 92% 18%, rgba(232,163,124,.46) 0%, transparent 58%),
+    radial-gradient(110% 80% at 50% 100%, rgba(76,128,104,.44) 0%, transparent 62%),
     linear-gradient(180deg,#8aa3ad 0%,#d7e2de 46%,#efe6dc 100%);
   background-attachment:fixed;
   padding:0 0 calc(112px + env(safe-area-inset-bottom));
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.34;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23163a2c' stroke-width='1.2' opacity='.35'%3E%3Ccircle cx='34' cy='38' r='13'/%3E%3Cpath d='M34 25c2-7 8-9 12-8'/%3E%3Cpath d='M108 34c10-10 24-8 26 2-10 10-24 10-26-2z'/%3E%3Cpath d='M28 118c0-11 9-18 18-18s18 7 18 18c0 9-8 16-18 16s-18-7-18-16z'/%3E%3Cellipse cx='120' cy='116' rx='16' ry='10' transform='rotate(-22 120 116)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:180px 180px;
+  animation:bgDrift 34s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-2.5%,1.8%,0) scale(1.03)}
+  100%{transform:translate3d(2.2%,-2%,0) scale(1.01)}
+}
+@media (prefers-reduced-motion:reduce){
+  body::before{animation:none}
 }
 header{
   position:sticky;
@@ -51,7 +72,7 @@ header{
   padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
   margin:0 10px;
   border-radius:0 0 24px 24px;
-  background:rgba(255,255,255,.62);
+  background:rgba(255,255,255,.68);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
   border:1px solid var(--glass-border);
@@ -84,7 +105,7 @@ h1{
   padding:6px 12px;
   border-radius:999px;
   border:1px solid rgba(255,255,255,.65);
-  background:rgba(22,58,44,.88);
+  background:rgba(22,58,44,.9);
   color:#fff;
   font-size:12px;
   font-weight:600;
@@ -106,6 +127,15 @@ section,.day{
   margin-bottom:14px;
   box-shadow:var(--shadow);
 }
+section.plan-top{
+  position:relative;
+  overflow:hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Cg fill='none' stroke='%231f6b45' stroke-width='1.5' opacity='.18'%3E%3Ccircle cx='34' cy='46' r='16'/%3E%3Cpath d='M34 30c3-8 10-10 15-8'/%3E%3Cpath d='M92 78c13-14 31-12 34 2-13 14-31 14-34-2z'/%3E%3Cpath d='M176 34c0-13 11-21 21-21s21 8 21 21c0 11-9 19-21 19s-21-8-21-19z'/%3E%3Cpath d='M148 96l28-14'/%3E%3C/g%3E%3C/svg%3E") right bottom / 240px auto repeat,
+    linear-gradient(145deg,rgba(255,255,255,.90) 0%,rgba(232,245,237,.84) 55%,rgba(255,244,230,.84) 100%);
+}
+section.plan-top > *{position:relative;z-index:1}
+
 .day{border-width:2px;border-color:var(--c)}
 .d1{--c:#0e6b9c;--tx:#fff}
 .d2{--c:#9a5b00;--tx:#fff}
@@ -156,8 +186,8 @@ h3{
 }
 
 .meal{
-  background:rgba(255,255,255,.72);
-  border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.82);
   border-radius:20px;
   padding:12px;
   margin-top:10px;
@@ -184,13 +214,18 @@ button,input,.btn{
   font:inherit;
   border:1px solid var(--line);
   border-radius:14px;
-  background:rgba(255,255,255,.84);
+  background:rgba(255,255,255,.86);
   color:var(--ink);
   padding:9px 13px;
   min-height:42px;
   transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease;
 }
-.row button{border-radius:999px;font-size:14px;padding:8px 14px}
+.row button,.filter-row button{
+  border-radius:999px;
+  font-size:14px;
+  padding:8px 14px;
+  box-shadow:none;
+}
 button:active{transform:scale(.96)}
 button.on{
   background:var(--acc);
@@ -198,11 +233,12 @@ button.on{
   color:#fff;
   box-shadow:0 6px 14px rgba(22,58,44,.22);
 }
+.filter-row button.on{box-shadow:none}
 button.def{
   border:2px dashed var(--acc);
   color:var(--acc);
   font-weight:700;
-  background:rgba(255,255,255,.65);
+  background:rgba(255,255,255,.68);
 }
 input[type=text],input[type=url],input[type=date]{
   width:100%;
@@ -224,9 +260,9 @@ input[type=text],input[type=url],input[type=date]{
 .b.v{background:#7b2d8e}
 .b.no{background:var(--warn);color:#5c4000}
 
-.gp{border:2px solid rgba(201,106,0,.55);background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(255,244,230,.82))}
+.gp{border:2px solid rgba(201,106,0,.55);background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,244,230,.84))}
 .gp h2{color:#9a5000}
-.gc{border:2px solid rgba(40,67,143,.55);background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(235,242,255,.82))}
+.gc{border:2px solid rgba(40,67,143,.55);background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(235,242,255,.84))}
 .gc h2{color:#28438f}
 
 .fit{width:100%;table-layout:fixed;font-size:12px}
@@ -247,14 +283,14 @@ input[type=text],input[type=url],input[type=date]{
 
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .chips button{
-  background:var(--c);
+  background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 76%,#000));
   color:var(--tx);
   border:0;
   font-weight:600;
   box-shadow:0 4px 12px color-mix(in srgb,var(--c) 24%,transparent);
 }
 .chips button.todo{
-  background:rgba(255,255,255,.78);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 24%,#fff),color-mix(in srgb,var(--c) 12%,#fff));
   color:var(--ink);
   border:2px dashed var(--c);
   box-shadow:none;
@@ -307,7 +343,7 @@ nav{
   gap:5px;
   padding:6px;
   border-radius:999px;
-  background:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.76);
   -webkit-backdrop-filter:blur(20px) saturate(150%);
   backdrop-filter:blur(20px) saturate(150%);
   border:1px solid var(--glass-border);
@@ -382,7 +418,7 @@ nav button.on{
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .head h2{margin:0}
 .share{display:flex;flex-direction:column;min-height:calc(100dvh - 205px)}
-.sig{margin:auto 6px 0 auto;padding-top:14px;text-align:right;font-size:12px;color:var(--mute)}
+.sig{margin:auto 6px 0 auto;padding-top:14px;text-align:right;font-size:13px;font-weight:600;color:#273a31}
 </style>
 </head>
 <body>
@@ -502,7 +538,7 @@ function setFood(i,t,f,val){
 const party=d=>cls(d)=='hol'?' (Festa)':'';
 function plan(){
   const btn=(on,a,i,t,x,l,f='')=>`<button class="${on===2?'def':on?'on':''}" data-a="${a}" data-i="${i}" data-t="${t}" data-f="${f}" data-x="${x}">${l}</button>`;
-  return `<section><div class="head"><h2>Giorno della spesa</h2><button data-a="reset">Azzera tutto</button></div><div class="when"><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"><div class="dl">Scadenza minima prodotti<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div></div><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div><p class="leg">Tratteggiato: da completare</p></section>`+F.map(history_).join('')+
+  return `<section class="plan-top"><div class="head"><h2>Giorno della spesa</h2><button data-a="reset">Azzera tutto</button></div><div class="when"><input type="date" data-a="start" aria-label="Data della spesa" value="${start()}"><div class="dl">Scadenza minima prodotti<b>${fmt(days()[6],{weekday:'short',day:'numeric',month:'short'})}</b></div></div><div class="chips">${days().map((d,i)=>`<button class="dh ${cls(d)}${['p','c'].some(t=>{const m=meal(i,t);return m.w!='no'&&!(m.w&&m.l&&full(m))})?' todo':''}" data-a="go" data-i="${i}">${fmt(d,{weekday:'short',day:'numeric'})}${party(d)}</button>`).join('')}</div><p class="leg">Tratteggiato: da completare</p></section>`+F.map(history_).join('')+
   days().map((d,i)=>`<div class="day ${cls(d)}" id="g${i}"><h2><span>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}${party(d)}</span><button class="up" data-a="top" aria-label="Torna all’inizio">↑</button></h2>`+['p','c'].map(t=>{
     const m=meal(i,t),ko=m.w!='no'&&!(m.w&&m.l&&full(m));
     return `<div class="meal ${ko?'inc':''}"><div class="mh ${cls(d)}"><b>${MN[t]}</b> ${badge(m.w)} ${ko?'<span class="b no">Incompleto</span>':''}</div>
@@ -560,7 +596,7 @@ function buy(place,f){
   return Object.entries(g).sort((a,b)=>a[1].name.localeCompare(b[1].name)||b[1].size-a[1].size);
 }
 function list(){
-  let h='<div class="row">'+[['p','Pranzo'],['c','Cena'],['t','Tutti']].map(([k,l])=>`<button class="${filter==k?'on':''}" data-a="filter" data-x="${k}">${l}</button>`).join('')+'</div>'+missing();
+  let h='<div class="row filter-row">'+[['p','Pranzo'],['c','Cena'],['t','Tutti']].map(([k,l])=>`<button class="${filter==k?'on':''}" data-a="filter" data-x="${k}">${l}</button>`).join('')+'</div>'+missing();
   for(const place of ['c','u']){
     let body='';
     for(const f of F){
