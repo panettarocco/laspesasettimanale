@@ -635,13 +635,31 @@ nav button.on{background:linear-gradient(160deg,#1c5a40d9,#0b2a1ecc);color:#fff;
 .row[hidden]{display:none!important}
 button.fr-t{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;box-shadow:none;padding:2px;font:600 20px ui-serif,Georgia,serif}.fr-t span{flex:1;text-align:left}.fr-t i{font-style:normal}.fr-t b{font:700 13px system-ui;background:#1e6e4a;color:#fff;border-radius:12px;padding:2px 9px}.fr-t+.fr-grid{margin-top:10px}.fr-cell em{display:block;font-style:normal;color:#a34700}
 </style>
+<style>
+button.alt.on{background:#ffe99a!important;border-color:#e6c65a!important;box-shadow:0 4px 10px #e6c65a44!important}.fr.al{background:#7a5200}
+.head-actions .frbtn{margin:0;width:40px;height:36px;min-height:36px;padding:0;display:flex;align-items:center;justify-content:center}.head-actions .frbtn svg{width:26px;height:26px}
+section.fr-sec{padding:7px 14px;margin-bottom:7px;border-radius:20px}section.fr-sec button.fr-t{font-size:17px;min-height:34px;padding:0}section.fr-sec .food{width:24px;height:24px}
+.fr-hero{padding:9px 14px;margin-bottom:8px}.fr-hero svg{width:36px;height:48px}.fr-hero h2{margin:0}.fr-hero p{font-size:13px}
+.alt-row{margin-top:8px}.alt-row small{margin-left:auto;color:var(--mute)}.alt-row em{font-style:normal;color:#a34700}.alt-row .row button.def{border:2px dashed var(--acc)}
+</style>
+<style>
+.alt-row .row button.alt-ic{position:relative;width:52px;min-height:40px;padding:2px;display:flex;align-items:center;justify-content:center}.alt-ic .food{width:30px!important;height:30px!important}
+.alt-row .row button.alt-ic.def{background:#fff6cf;border:2px dashed #c99a00}
+</style>
+<style>
+.alt-line{display:flex;justify-content:space-between;align-items:center;gap:6px}.alt-line .row{flex-wrap:nowrap;gap:5px;margin-top:6px}.alt-line .row+.row{margin-left:auto}
+.alt-line .row button.alt-ic{width:44px;flex:none}.alt-line .row+.row button{display:flex;align-items:center;gap:3px;padding:4px 8px;min-height:40px;font-size:13px;white-space:nowrap}.alt-line .pi{width:18px;height:18px}
+.fr-t span small{font:500 12px system-ui;color:var(--mute)}.alt-row>small{display:block;text-align:right}
+</style>
+<style>#ask .warn{display:block;width:56px;height:52px;margin:0 auto 6px}#asktext{text-align:center}#ask .row{justify-content:center}</style>
+<style>.galt{display:inline-block;position:relative;margin-top:3px;background:#ffe99a;border-radius:50%;padding:2px;line-height:0}.galt .food{width:20px!important;height:20px!important}.galt .fr{width:13px;height:13px;font-size:8px;line-height:13px;top:-4px;right:-5px}.fr-t b{white-space:nowrap}</style>
 </head>
 <body>
 <header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><path d="M18 20c0-12 12-12 12 0" fill="none" stroke="#14603d" stroke-width="3"/><circle cx="19" cy="20" r="5" fill="#e8590c"/><path d="M26 21c0-8 5-10 10-9 0 7-4 10-10 9z" fill="#37b24d"/><path d="M9 21h30l-4 17H13z" fill="#14603d"/><path d="M19 26v7M24 26v7M29 26v7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div><h1 class="logo" aria-label="La spesa per la settimana"><i>la</i><svg viewBox="0 0 132 50" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="132" y2="0"><stop offset="0" stop-color="#b7f5c4"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#ffc078"/></linearGradient></defs><g fill="none" stroke="url(#lg)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13C13 9 4 9 4 17s15 3 15 11-10 8-15 3M30 11v34M30 17c5-9 19-8 19 5s-13 15-19 6M57 22h17C74 8 56 7 56 22s11 16 19 9M95 13c-4-4-13-4-13 4s15 3 15 11-10 8-15 3M122 11v23M122 17c-4-9-18-8-18 5s14 15 18 6"/></g></svg><small>per la settimana</small></h1></div><button id="gb" data-a="tab" data-x="3" aria-label="Condivisione" title="Condivisione"></button></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="undo" hidden><span>Dati cancellati</span><button data-a="undo">Annulla</button></div>
-<div id="ask" hidden role="dialog" aria-modal="true"><div><p id="asktext"></p><div class="row"><button data-a="no">Annulla</button><button class="on" data-a="yes">Procedi</button></div></div></div>
+<div id="ask" hidden role="dialog" aria-modal="true"><div><svg class="warn" viewBox="0 0 48 44" role="img" aria-label="Attenzione"><path d="M24 3L46 41H2z" fill="#ffc107" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><path d="M24 16v12" stroke="#3a2a00" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="#3a2a00"/></svg><p id="asktext"></p><div class="row"><button data-a="no">Annulla</button><button class="on" data-a="yes">Procedi</button></div></div></div>
 <script>
 const DB_DEFAULT='';
 const F=['s','v','f'],FN={s:'Secondo',v:'Verdura',f:'Frutta'},CAT={s:'Secondi',v:'Verdura',f:'Frutta'};
@@ -722,7 +740,15 @@ function alloc(){
       else if(!m.w){m.w='r';m.n=1;m.dw=false;m.star=true}
     }
   }
-  return {ms,left};
+  const alt={};
+  for(const id of ['altro1','altro2']){
+    const name=(left[id]||'').trim(),kind=left[id+'k'],pl=kind=='pesce'?'c':left[id+'l']||'c';
+    if(!name||!kind)continue;
+    const ok=m=>m.w!='no'&&!m.fr.s&&m.n==2&&m.l==pl;
+    const m=ms.find(m=>ok(m)&&key(m.s)==key(name))||ms.find(m=>ok(m)&&!m.s);
+    if(m){m.s=name;m.fr.s=true;m.alt=kind=='pesce'?'Pesce':'Carne';alt[id]=true}
+  }
+  return {ms,left,alt};
 }
 const meal=(i,t)=>alloc().ms[i*2+(t=='c')];
 const NOU=v=>!!v&&(KIND.pesce(v)||KIND.uova(v));
@@ -731,7 +757,7 @@ function base(i,t){
   const isHol=cls(d)=='hol';
   const dow=d.getDay();
   const isWeekend=dow==0||dow==6;
-  const defW=(i===0&&t=='p')?'no':'rv';
+  const defW=((i===0&&t=='p')||(i===6&&t=='c'))?'no':'rv';
   const defL=(isHol||isWeekend||t=='c')?'c':'u';
   const w=m.w||(m.n===0?'no':m.n===1?'r':m.n===2?'rv':defW);
   const l=m.l||defL;
@@ -820,7 +846,7 @@ function plan(){
     return `<div class="meal ${ko?'inc':''}"><div class="mh ${cls(d)}"><b>${MN[t]}</b> ${badge(m)} ${ko?'<span class="b no">Incompleto</span>':''}</div>
     <div class="row">${Object.entries(WHO).map(([x,l])=>btn(m.w==x&&(m.dw?2:1),'w',i,t,x,m.star&&x=='r'?'R*':l,'',x=='no'?'skip-btn':'',x=='no'?'Non serve':'')).join('')}</div>`+
     (m.w!='no'?`<div class="row"${t=='c'?' hidden':''}>Dove: ${btn(m.l=='u'&&(m.dl?2:1),'l',i,t,'u',ico('u')+'Ufficio')}${btn(m.l=='c'&&(m.dl?2:1),'l',i,t,'c',ico('c')+'Casa')}</div>`:'')+
-    (m.w!='no'?F.map(f=>`<h3><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="${FI[f]}"/></svg>${FN[f]}${m.fr[f]?' <span class="fg">dal frigo</span>':''}</h3><div class="row${f=='s'?' sec':''}">${QUICK[f].filter(q=>!(m.l=='u'&&NOU(q))&&(!/fresc/.test(q)||(i<2&&m.l!='u')||m[f]==q)).map(q=>btn(m[f]==q,'q',i,t,q,f=='s'?secIco(q):qLabel(q),f,q==NS?'skip-btn':(/fresc/i.test(q)?'fresh-btn':''),f=='s'?q:(q==NS?'No':''))).join('')}</div>
+    (m.w!='no'?F.map(f=>`<h3><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="${FI[f]}"/></svg>${FN[f]}${m.fr[f]?' <span class="fg">dal frigo</span>':''}</h3><div class="row${f=='s'?' sec':''}">${QUICK[f].filter(q=>!(m.l=='u'&&NOU(q))&&(!/fresc/.test(q)||(i<2&&m.l!='u')||m[f]==q)).map(q=>btn(m[f]==q||(f=='s'&&q==m.alt),'q',i,t,q,f=='s'?secIco(q)+(q==m.alt?'<i class="fr al">A</i>':''):qLabel(q),f,f=='s'&&q==m.alt?'alt':q==NS?'skip-btn':(/fresc/i.test(q)?'fresh-btn':''),f=='s'?q:(q==NS?'No':''))).join('')}</div>
     <div class="row"><input type="text" list="h${f}" placeholder="Oppure scrivi" aria-label="${FN[f]}" data-a="food" data-i="${i}" data-t="${t}" data-f="${f}" value="${QUICK[f].includes(m[f])?'':esc(m[f])}"></div>`).join(''):'')+'</div>';
   }).join('')+'</div>').join('');
 }
@@ -838,14 +864,14 @@ function missing(){
   return n?`<section class="inc"><b>Attenzione:</b> pasti con cibo scelto ma senza persone o luogo: ${n}. Non sono in lista né nei totali.</section>`:'';
 }
 function grid(){
-  let h=missing()+`<section class="grid-week"><div class="head"><h2>Settimana</h2><span class="head-actions">${shareBtn}</span></div><table class="fit"><tr><th>Pasto</th><th>Secondo</th><th>Verdura</th><th>Frutta</th></tr>`;
+  let h=missing()+`<section class="grid-week"><div class="head"><h2>Settimana</h2><span class="head-actions"><button class="frbtn" data-a="tab" data-x="4" aria-label="Frigorifero" title="Frigorifero">${fridgeIco}</button>${shareBtn}</span></div><table class="fit"><tr><th>Pasto</th><th>Secondo</th><th>Verdura</th><th>Frutta</th></tr>`;
   days().forEach((d,i)=>{
     h+=`<tr><th colspan="4" class="dh ${cls(d)}">${fmt(d,{weekday:'long',day:'numeric'})}${party(d)}</th></tr>`;
     for(const t of ['p','c']){const m=meal(i,t);
       h+=`<tr><th class="m${t}">${MN[t]}<br>${m.l=='u'?'Ufficio':m.l=='c'?'Casa':''} ${badge(m)}</th>`+(m.w!='no'?F.map(f=>{
         const isManual=m[f]&&!m.fr[f]&&!QUICK[f].includes(m[f]);
         const tdCls=m[f]?(m.fr[f]?'frigo-cell':(isManual?'manual-cell':'')):'empty';
-        return `<td class="${tdCls}">${esc(m[f])||'manca'}${m.fr[f]?' <small>(frigo)</small>':''}</td>`;
+        return `<td class="${tdCls}">${esc(m[f])||'manca'}${m.fr[f]?' <small>(frigo)</small>':''}${m.alt&&f=='s'?`<span class="galt">${svg(ART[m.alt.toLowerCase()])}<i class="fr al">A</i></span>`:''}</td>`;
       }).join(''):'<td class="off" colspan="3">Saltato</td>')+'</tr>';}
   });
   h+='</table></section>';
@@ -868,9 +894,15 @@ function frigo(){
     const places=c=='pesce'||c=='uova'?[['c','Casa']]:[['c','Casa'],['u','Ufficio']];
     const keys=places.flatMap(([pl])=>[2,1].map(n=>c+'~'+pl+'~'+n)),tot=keys.reduce((a,k)=>a+(q[k]||0),0),open=openF.has(c);
     const showUp=c!='carne'&&c!='pesce';
-    return `<section><div class="fr-t"><button class="fr-t" data-a="op" data-x="${c}" aria-expanded="${open}">${art(c=='carne'||c=='pesce'||c=='uova'?label:'',f)}<span>${label}</span>${tot?`<b>${tot}</b>`:''}<i>${open?'▴':'▾'}</i></button>${showUp?upSecBtn:''}</div>`+
+    return `<section class="fr-sec"><div class="fr-t"><button class="fr-t" data-a="op" data-x="${c}" aria-expanded="${open}">${art(c=='carne'||c=='pesce'||c=='uova'?label:'',f)}<span>${label}</span>${tot?`<b>${tot}</b>`:''}<i>${open?'▴':'▾'}</i></button>${showUp?upSecBtn:''}</div>`+
     (open?`<div class="fr-grid">${places.map(([pl,P])=>[2,1].map(n=>{const k=c+'~'+pl+'~'+n;return `<div class="fr-cell"><span>${P}, ${n==2?'2 persone':'1 persona'}${left[k]?`<em>non assegnati: ${left[k]}</em>`:''}</span><div><button data-a="fr" data-x="${k}" data-n="-1" aria-label="Togli">−</button><b>${q[k]||0}</b><button data-a="fr" data-x="${k}" data-n="1" aria-label="Aggiungi">+</button></div></div>`}).join('')).join('')}</div>`:'')+'</section>';
-  }).join('');
+  }).join('')+altro(q);
+}
+const altCount=q=>[['carne','C','Carne'],['pesce','P','Pesce']].map(([k,l,n])=>{const c=['altro1','altro2'].filter(id=>q[id]&&q[id+'k']==k).length;return c?`<b aria-label="${n}: ${c}">${c} ${l}</b>`:''}).join('');
+function altro(q){
+  const got=alloc().alt,used=['altro1','altro2'].filter(id=>q[id]).length,open=used>0||openF.has('altro');
+  return `<section class="fr-sec"><div class="fr-t"><button class="fr-t" data-a="op" data-x="altro" aria-expanded="${open}">${art('','s')}<span>Altro <small>(per 2 persone)</small></span>${altCount(q)}<i>${open?'▴':'▾'}</i></button>${upSecBtn}</div>`+
+  (open?['altro1','altro2'].map((id,n)=>{const pl=q[id+'l'];const k=q[id+'k'];return `<div class="alt-row"><input type="text" data-a="alt" data-x="${id}" value="${esc(q[id]||'')}" placeholder="Secondo ${n+1}, es. polpette o orata" aria-label="Altro ${n+1}"><div class="alt-line"><div class="row">${[['carne','Carne'],['pesce','Pesce']].map(([v,l])=>`<button class="alt alt-ic ${k==v?'on':''}" data-a="altl" data-x="${id}k" data-n="${v}" aria-label="${l}" title="${l}">${svg(ART[v])}<i class="fr al">A</i></button>`).join('')}</div><div class="row">${(k=='pesce'?[['c','Casa']]:[['c','Casa'],['u','Ufficio']]).map(([v,l])=>`<button class="${k=='pesce'||pl==v?'on':!pl&&v=='c'?'def':''}" data-a="altl" data-x="${id}l" data-n="${v}">${ico(v)}${l}</button>`).join('')}</div></div>${q[id]&&!got[id]?`<small><em>${k?'non assegnato':'scegli Carne o Pesce'}</em></small>`:''}</div>`}).join(''):'')+'</section>';
 }
 function buy(place,f){
   const g={};
@@ -906,7 +938,7 @@ function sync(){
   return `<div class="share"><section><h2>Condivisione</h2><p>Stato: <b id="status">${esc(msg)}</b></p><p>Indirizzo del database</p><input type="url" id="db" value="${esc(db)}" placeholder="https://nome-default-rtdb.europe-west1.firebasedatabase.app">
   <p>Codice famiglia (almeno 16 caratteri, uguale sui due telefoni)</p><input type="text" id="code" value="${esc(code)}" autocapitalize="none">
   <div class="row"><button data-a="gen">Genera codice</button><button class="on" data-a="link">Collega</button></div>
-  <p class="share-note">Se sul database ci sono già dati con questo codice, sostituiscono quelli del telefono.</p></section><p class="sig">Ideata da Rocco Panetta<br>Ver. 2.0</p></div>`;
+  <p class="share-note">Se sul database ci sono già dati con questo codice, sostituiscono quelli del telefono.</p></section><p class="sig">Ideata da Rocco Panetta<br>Ver. 2.1</p></div>`;
 }
 const wipe=()=>['meals','checked','extra'].forEach(k=>set(k,null));
 let undo=null,timer;
@@ -933,6 +965,7 @@ document.addEventListener('click',e=>{
   if(a=='undo'){restore();render();return}
   if(a=='tab'){tab=+x;scrollTo(0,0)}
   if(a=='filter')filter=x;
+  if(a=='altl')set('frigo/'+x,b.dataset.n);
   if(a=='op'){openF.has(x)?openF.delete(x):openF.add(x)}
   if(a=='l'&&x=='u'&&NOU(base(+i,t).s))set('meals/'+iso(days()[i])+'_'+t+'/s',null);
   if(a=='fr'){const v=((S.frigo||{})[x]||0)+Number(b.dataset.n);set('frigo/'+x,v>0?v:null)}
@@ -953,10 +986,18 @@ document.addEventListener('click',e=>{
   if(a=='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));l.download='spesa-'+start()+'.json';l.click();return}
   render();
 });
+document.addEventListener('input',e=>{
+  const el=e.target;if(el.dataset.a!='alt')return;
+  set('frigo/'+el.dataset.x,el.value.trim()?el.value:null);
+  const h=document.querySelector('button.fr-t[data-x="altro"]');
+  h.querySelectorAll('b').forEach(x=>x.remove());
+  h.querySelector('i:last-child').insertAdjacentHTML('beforebegin',altCount(S.frigo||{}));
+});
 document.addEventListener('change',async e=>{
   const el=e.target,{a,i,t,f,x}=el.dataset;
   if(a=='start'){const d=el.value;if(d&&d!=start())ask('Se cambi il giorno della spesa perdi tutte le modifiche (pasti, spunte, articoli extra), anche sul telefono collegato. Procedo?',()=>undoable(()=>{wipe();set('start',d);}));else render();return}
   else if(a=='food')setFood(+i,t,f,el.value);
+  else if(a=='alt')set('frigo/'+x,el.value.trim()||null);
   else if(a=='check')['p','c'].forEach(k=>{const q=+el.dataset[k];if(q)set('checked/'+x+'|'+k,el.checked?q:null)});
   else if(a=='xcheck')set('extra/'+x+'/done',el.checked);
   else if(a=='import'&&el.files[0]){
